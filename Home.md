@@ -42,8 +42,10 @@ $(selector).animate({
     ]
 })
 ```
-而Raphael只具有类似jQuery语法一的结构，而且无法使用attr:[value,easing]的格式  
-jQuery语法二中的step回调，相当于Raphael的Element.onAnimation事件  
+
+1.Raphael只具有类似jQuery语法一的结构，而且无法使用attr:[value,easing]的格式
+2.Raphael的animate参数中的duration是必须写的，而且没有字符串格式，只能使用数字  
+3.jQuery语法二中的step回调，相当于Raphael的Element.onAnimation事件  
 
 ### 作用在同一对象上的连续动作
 ```javascript
@@ -54,3 +56,8 @@ Raphael会同时执行两个动作，就像jQuery的attr:[value,easing]设置多
 
 ### 集合的遍历
 
+```javascript
+//jQuery遍历的参数，与Raphael顺序不同
+$(selector).each(function(index,element){});
+RaphaelSet.forEach(function(element,index){});
+```
