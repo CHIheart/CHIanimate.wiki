@@ -3,6 +3,7 @@
 1. HTML + CSS + Javascript
 2. Jquery 或 Raphael 之一
 3. DOM、链式语法、回调函数
+4. 树型结构、CSS3的`nth-`选择器公式
 
 ## CHIanimate的原理
 应用jQuery或Raphael的animate方法，将各个动画元素用回调函数的方式链接起来，组成有树型结构的动画树，并按树的方向，由根处逐一执行出来。  
