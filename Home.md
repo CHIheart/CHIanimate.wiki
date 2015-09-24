@@ -1,4 +1,4 @@
-# 要使用本插件，首先你需要了解以下内容：  
+# 首先你需要了解以下内容：  
 
 1. HTML + CSS + Javascript
 2. Jquery 或 Raphael 之一
