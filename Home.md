@@ -2,7 +2,7 @@
 
 ## 重要内容
 
-1. **CHIanimate**：动画动作链接
+1. **CHIanimate**：动画动作链接[CHIanimate手册](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-0.%E6%A6%82%E8%A6%81%E6%89%8B%E5%86%8C)
 2. **CHIscene**：动画帧动作控制
 3. **CHIstage**：动画帧播放控制
 
