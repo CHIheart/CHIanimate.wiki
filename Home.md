@@ -1,64 +1,37 @@
-# 首先你需要了解以下内容：  
+# 我的特效库列表
 
-1. HTML + CSS + Javascript
-2. Jquery 或 Raphael 之一
-3. DOM、链式语法、回调函数
-4. 树型结构、CSS3的`nth-`选择器公式
+## 重要内容
 
-## CHIanimate的原理
-应用jQuery或Raphael的animate方法，将各个动画元素用回调函数的方式链接起来，组成有树型结构的动画树，并按树的方向，由根处逐一执行出来。  
+1. **CHIanimate**：动画动作链接
+2. **CHIscene**：动画帧动作控制
+3. **CHIstage**：动画帧播放控制
 
-## jQuery及Raphael的不同
+## 常用特效
 
-### 元素对象
-jQuery对象本身就是一个集合，但Raphael的Element跟Set是两个不同的对象  
+1. **CHItab**：标签切换内容效果
+2. **CHIscroll**：无限循环连续滚动效果
+3. **CHIpage**：无限循环分页滚动效果
+4. **CHImovie**：边界分页滚动效果
+5. **CHIfixed**：随窗静止化效果
+6. **CHIblocks**：拼图幻灯片效果
+7. **CHIppt**：普通幻灯片效果
+8. **CHIdrawer**：抽屉效果
+9. **CHIfans**：扇子效果
+10. **CHIfloat**：随窗滚动效果
+11. **CHImagnifier**：放大镜效果
+12. **CHImosaic**：大图拼接效果
+13. **CHInavigator**：导航与内容滚动监听效果
+14. **CHImovie_ppt**：幻灯片与边界分页合并效果
 
-### animate语法
-jQuery的animate方法的语法结构是  
-```javascript
-//语法一
-$(selector).animate(
-    {
-        attr1:value1,
-        attr2:[value2,easing]
-    }
-    [,duration='fast/normal/slow 或 毫秒数']
-    [,easing='easing name']
-    [,callback=function(){}]
-);
-//语法二
-$(selector).animate({
-    attr1:value1,
-    attr2:[value2,easing]
-},{
-    step:function(){},
-    done:function(){},
-    duration:function(){},
-    easing:function(){},
-    specialEasing:[
-        {
-            attr3:easing3,
-            attr4:easing4
-        }
-    ]
-})
-```
+## 系统扩展
 
-1.Raphael只具有类似jQuery语法一的结构，而且无法使用attr:[value,easing]的格式
-2.Raphael的animate参数中的duration是必须写的，而且没有字符串格式，只能使用数字  
-3.jQuery语法二中的step回调，相当于Raphael的Element.onAnimation事件  
+1. `Array`对象
+2. `Date`对象
+3. `Number`对象
+4. `String`对象
+5. `Math`对象
 
-### 作用在同一对象上的连续动作
-```javascript
-$(selector).animate().animate()//等等连续的动作
-```
-jQuery中会先进行动作1，再进行动作2（当没设置queue=false时）  
-Raphael会同时执行两个动作，就像jQuery的attr:[value,easing]设置多个的效果一样  
+## 库扩展
 
-### 集合的遍历
-
-```javascript
-//jQuery遍历的参数，与Raphael顺序不同
-$(selector).each(function(index,element){});
-RaphaelSet.forEach(function(element,index){});
-```
+1. `jQuery`库扩展
+2. `Raphael`库扩展
