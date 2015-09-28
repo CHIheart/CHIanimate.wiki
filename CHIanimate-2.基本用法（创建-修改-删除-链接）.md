@@ -1,3 +1,12 @@
+0. [概要手册](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-0.%E6%A6%82%E8%A6%81%E6%89%8B%E5%86%8C)
+1. [准备工作](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-1.%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%89%8D%E7%9A%84%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
+2. **基本用法**
+3. [组动画](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-3.%E7%BB%84%E5%8A%A8%E7%94%BB%EF%BC%88%E4%BD%BF%E7%94%A8function%E4%BD%9C%E4%B8%BA%E5%80%BC%EF%BC%89)
+4. [动画树](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-4.%E5%8A%A8%E7%94%BB%E6%A0%91%EF%BC%88%E5%B0%86%E5%8A%A8%E7%94%BB%E9%93%BE%E8%B5%B7%E6%9D%A5%EF%BC%89)
+5. [计数器事件](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-5.%E4%BA%8B%E4%BB%B6%EF%BC%88%E5%BE%AA%E7%8E%AF%E5%8A%A8%E4%BD%9C%E8%AE%A1%E6%95%B0%EF%BC%89)
+
+----------
+
 # 基本用法
 **目前仅以JQ对象为例，Raphael对象可以使用相同的原理**  
 
@@ -169,3 +178,12 @@ var d=a.clone({
 });
 //一般在复制动作之后，就要使用.change()方法改变动作作用的主体目标（actor参数）
 ```
+
+----------
+
+0. [概要手册](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-0.%E6%A6%82%E8%A6%81%E6%89%8B%E5%86%8C)
+1. [准备工作](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-1.%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%89%8D%E7%9A%84%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
+2. **基本用法**
+3. [组动画](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-3.%E7%BB%84%E5%8A%A8%E7%94%BB%EF%BC%88%E4%BD%BF%E7%94%A8function%E4%BD%9C%E4%B8%BA%E5%80%BC%EF%BC%89)
+4. [动画树](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-4.%E5%8A%A8%E7%94%BB%E6%A0%91%EF%BC%88%E5%B0%86%E5%8A%A8%E7%94%BB%E9%93%BE%E8%B5%B7%E6%9D%A5%EF%BC%89)
+5. [计数器事件](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-5.%E4%BA%8B%E4%BB%B6%EF%BC%88%E5%BE%AA%E7%8E%AF%E5%8A%A8%E4%BD%9C%E8%AE%A1%E6%95%B0%EF%BC%89)
