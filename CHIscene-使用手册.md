@@ -40,7 +40,7 @@ var s=CHIscene(sJQcontainer, oOptions);
 
 ### 场景对象的一般方法
 
-1. `.set()`：设置场景的参数，可以使用`{attr:value}`形式，也可以使用双参`(attr,value)`形式，可供设置的参数就是`inWay``inEasing``outWay``outEasing``duration``time(duration的别名)`，还可以使用`in`及`out`，值为`"way,easing"`的形式  
+1. `.set()`：设置场景的参数，可以使用`{attr:value}`形式，也可以使用双参`(attr,value)`形式，可供设置的参数就是`inWay``inEasing``outWay``outEasing``duration``time(duration的别名)`，还可以使用`in`及`out`，值为`"way,easing"`的形式（当然也可以只是`"way"`）  
 2. `.runin()`及`.runout()`：场景入场或出场  
 3. `.show()`及`.hide()`：显示或隐藏场景  
 4. `.on()`及`.off()`：脱离或加入舞台（即使没有使用CHIstage，也可以将场景从其父元素中暂时移除）  
