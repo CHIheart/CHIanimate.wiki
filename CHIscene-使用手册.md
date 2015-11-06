@@ -10,10 +10,10 @@
 
 1. 要掌握CHIscene，必须熟练使用jQuery  
 2. 请仔细阅读本文，因为CHIscene的写法有一定的规则要求
-3. CHIscene可以配合CHIanimate或CHIstage一起使用，也可以单独使用（制作单独的播放效果）
+3. CHIscene可以配合[CHIanimate](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-0.%E6%A6%82%E8%A6%81%E6%89%8B%E5%86%8C)或[CHIstage](https://github.com/CHIheart/CHIanimate/wiki/CHIstage-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)一起使用，也可以单独使用（制作单独的播放效果）
 
 > CHIscene没有对固有的库进行任何的扩充，除了在`window`对象上加了CHIscene以方便使用  
-> 默认的，一个CHIscene对象的父级元素，被默认成CHIstage，如果使用CHIstage配合CHIscene的话，请使用一个舞台容器，包裹各个场景  
+> 默认的，一个CHIscene对象的父级元素，被默认成CHIstage，如果使用[CHIstage](https://github.com/CHIheart/CHIanimate/wiki/CHIstage-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)配合CHIscene的话，请使用一个舞台容器，包裹各个场景  
 
 ## 使用方法
 
@@ -49,8 +49,8 @@ var s=CHIscene(sJQcontainer, oOptions);
 
 ### 概念及流程
 
-**场景**，其实就是一个容器对象，它里边可以只是单纯的一些内容，也可以是一大串由CHIanimate链接成的动画对象，场景可以置于舞台（CHIstage生成的对象）中，也可以只是一个单独的场景  
-**舞台**，是场景的直接父容器，可以由CHIstage来定义，也可以只是一个单纯的容器，它包含了若干个场景，并可以控制场景的流程  
+**场景**，其实就是一个容器对象，它里边可以只是单纯的一些内容，也可以是一大串由[CHIanimate](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-0.%E6%A6%82%E8%A6%81%E6%89%8B%E5%86%8C)链接成的动画对象，场景可以置于舞台（CHIstage生成的对象）中，也可以只是一个单独的场景  
+**舞台**，是场景的直接父容器，可以由[CHIstage](https://github.com/CHIheart/CHIanimate/wiki/CHIstage-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)来定义，也可以只是一个单纯的容器，它包含了若干个场景，并可以控制场景的流程  
 
 场景的运作流程一般为：  
 
@@ -80,9 +80,9 @@ oResult.init = function(fCallback) {
 }
 ```
 
-因为正常情况下（比如要结合CHIanimate及CHIstage时）各个动作是要在生成对象之后重新编写的，但这个格式一定要注意：就是那个回调函数参数`fCallback`，在自定义各动作的时候，一定要带上这个参数，而且你的动作代码块中，必须有一个**肯定会执行到的位置**放这个参数，这里需要简单介绍一下CHIstage控制各场景的流程：  
+因为正常情况下（比如要结合[CHIanimate](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-0.%E6%A6%82%E8%A6%81%E6%89%8B%E5%86%8C)及CHIstage时）各个动作是要在生成对象之后重新编写的，但这个格式一定要注意：就是那个回调函数参数`fCallback`，在自定义各动作的时候，一定要带上这个参数，而且你的动作代码块中，必须有一个**肯定会执行到的位置**放这个参数，这里需要简单介绍一下CHIstage控制各场景的流程：  
 
-1. 首先创建一个CHIstage，它的参数“容器选择器”，必须是各个场景（CHIscene对象）的父容器，各场景为同级元素，都是舞台（CHIstage对象）的直接子级  
+1. 首先创建一个[CHIstage](https://github.com/CHIheart/CHIanimate/wiki/CHIstage-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)，它的参数“容器选择器”，必须是各个场景（CHIscene对象）的父容器，各场景为同级元素，都是舞台（CHIstage对象）的直接子级  
 2. 逐一创建各帧，并将它们推入舞台中（使用stage.push(scene)方法）  
 3. 手动或自动启动舞台，舞台会初始化各帧，并自动执行舞台第一帧的`.ready()`及`.start()`方法  
 4. 舞台可以自动播放，或手动控制播放，切换下一帧的过程可能是  
