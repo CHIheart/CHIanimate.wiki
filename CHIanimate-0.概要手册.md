@@ -17,9 +17,9 @@
 * 可以使用Raphael，用法与jQuery差不多，有些细节的地方不大一样（比如说集合的遍历跟回调的写法)  
 
 ## 对系统或包含库的改动
-* 在低端浏览器中，增加了Array.prototype.indexOf方法
-* 如果包含了Raphael，则会扩展Element.indexOf、Element.forEach、Set.indexOf
-* 直接在window对象上增加CHIanimate方法，无需使用new运算符
+* 在低端浏览器中，增加了`Array.prototype.indexOf`方法
+* 如果包含了Raphael，则会扩展`Element.indexOf`、`Element.forEach`、`Set.indexOf`
+* 直接在`window`对象上增加`CHIanimate`方法，无需使用`new`运算符
 
 # 基本的使用方法
 ## 创建一个动画对象
@@ -27,21 +27,21 @@
 var a=CHIanimate(actor, oAttrs_sAction, oOptions);
 ```
 ### 基本参数说明
-**`actor`**：可以是一个JQ对象/选择器，也可以是一个Raphael的Element或Set对象  
-**`oAttrs_sAction`**：可以是一个JQ/Raphael的动画命令（如`fadeIn`,`slideUp`或其它自扩展指令等)，也可以是一个{attr:value}对象  
+**`actor`**：可以是一个JQ对象/选择器，也可以是一个Raphael的`Element`或`Set`对象  
+**`oAttrs_sAction`**：可以是一个JQ/Raphael的动画命令（如`fadeIn`,`slideUp`或其它自扩展指令等)，也可以是一个`{attr:value}`对象  
 
-> 如果是JQ动画的话，这个键值对对象，可以是attr:[value,easing]的形式，以对不同属性使用不同的缓冲效果  
+> 如果是JQ动画的话，这个键值对对象，可以是`attr:[value,easing]`的形式，以对不同属性使用不同的缓冲效果  
 > 如果是Raphael动画的话，如果想用每个属性不同缓冲的话，请分成多个动画实例，然后连接在动画链的同一位置  
 
 **`oOptions`**：也是一个{attr:value}对象，可以包含的属性有：  
 * `duration`：对于JQ来说可以省略，但Raphael的话就必须写，该动画动作耗时，**数字型**，毫秒数
 * `easing`：缓冲函数，可以使用JQ扩展的缓冲函数，Raphael的缓冲函数与JQ不大一样，具体请查找各自的文档
-* `done`：该动画的整体回调函数，也就本动画所有动作完成之后执行的函数，此函数的this是actor对应的对象，唯一的参数是本动画的内置计数器
+* `done`：该动画的整体回调函数，也就本动画所有动作完成之后执行的函数，此函数的`this`是`actor`对应的对象，唯一的参数是本动画的内置计数器
 
 >内置计数器就是计数动画对应的对象元素的总长度，但它是从0开始增长的，当增长到最大时就表示本动画的**本次**动作已经完全结束  
 
-* `step`：动画步进回调函数，对应的是JQ动画中的step配置属性，或Raphael的onAnimation，此函数的this是actor对应的对象中的每个单元（因为actor有可能是一个集合)
-* `each`：单元动画完成回调函数，（当actor是集合时）集合中的每个元素的动作完成时的回调函数，此函数的this是对应的每个单元对象，唯一的参数是单元对象在集合中的索引号
+* `step`：动画步进回调函数，对应的是JQ动画中的step配置属性，或Raphael的onAnimation，此函数的`this`是`actor`对应的对象中的每个单元（因为`actor`有可能是一个集合)
+* `each`：单元动画完成回调函数，（当`actor`是集合时）集合中的每个元素的动作完成时的回调函数，此函数的`this`是对应的每个单元对象，唯一的参数是单元对象在集合中的索引号
 * `delay`：整体动画延迟，**数字型**，毫秒数
 * `delta`：单元动画的延迟，**数字型**，毫秒数
 
@@ -57,9 +57,9 @@ var a=CHIanimate(actor, oAttrs_sAction, oOptions);
 
 ### 复杂一些的配置方法
 在`oAttrs_sAction`中使用的键值对，或`oOptions`中的`delta`、`delay`，都可以使用函数，对集合中的每个单元返回不同的值，而不必只使用简单的值  
-* `oAttrs_sAction.*`：函数的this是对应的每个单元对象，唯一参数是单元对象在集合中的索引号
+* `oAttrs_sAction.*`：函数的`this`是对应的每个单元对象，唯一参数是单元对象在集合中的索引号
 * `oOptions.delta`：同上，可以对每个元素生成不一样的延迟（比如在函数中返回随机数）
-* `oOptions.delay`：函数的this是actor对象的元素，函数的唯一参数是actor对象的单元总数
+* `oOptions.delay`：函数的`this`是`actor`对象的元素，函数的唯一参数是`actor`对象的单元总数
 
 ## 执行动作
 ```javascript
@@ -93,13 +93,13 @@ CHIanimate对象返回的是一个带有额外属性的function对象，所以�
 * `.when(a, b, oCHI, bOut)`：在符合次数为`ax+b`表达式时，执行一个事件；删除说明同上
 
 > `when`方法是其它4个事件方法的基础，它们都是在调用`when`方法  
-> `when`中的参数，`a`及`b`遵循CSS3的`nth-child`的表达式写法，即n=ax+b，其中x=1,2,3...，a及b为任意整数，但不能同时为非负整数  
+> `when`中的参数，`a`及`b`遵循CSS3的`nth-child`的表达式写法，即`n=ax+b`，其中`x`=1,2,3...，`a`及`b`为任意整数，但不能同时为非负整数  
 
 * `.remove(oCHI)`：删除事件列表中所有的对应事件，无论表达式是什么
 
 ### 其它方法
 * `.clone(bDeep)`：克隆本动作，默认`bDeep=false`，只复制构造函数上的三个参数（如果修改过配置的话，新对象的配置是当前生效的配置）；如果为`true`则会复制所有内容，包括动作的上下线及事件
-其中`bDeep`参数也可以是一个{attr:Boolean}对象，可以使用的属性有	 
+其中`bDeep`参数也可以是一个`{attr:Boolean}`对象，可以使用的属性有	 
 
 > `events`：是否复制事件  
 > `nexts`：是否复制下线动作
