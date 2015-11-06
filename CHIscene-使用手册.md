@@ -28,13 +28,13 @@ var s=CHIscene(sJQcontainer, oOptions);
 2. `oOptions`：是一个`{attr:value}`对象，可以使用的属性有
 **inWay及outWay**：场景入场时的效果，可以使用如下关键字或省略  
 
-> *代表的是`left``right``top``bottom`中的任意一个
-> fold-*，单向收缩/展开效果，通过增减帧的尺寸达到  
-> slide-*，滑入测出效果，通过增减帧的定位属性达到  
-> toggle-*，滑动一半再滑回来，两个相反的toggle配合就会像抽走一张，拿出下一张的样子  
-> fade，原位淡入淡出效果  
-> shrink，向中心缩小或由中心扩张  
-> static，帧直接出现在屏幕的位置上，比较适合与fade或shrink配合，作为入场方式  
+> `*`代表的是`left``right``top``bottom`中的任意一个
+> `fold-*`，单向收缩/展开效果，通过增减帧的尺寸达到  
+> `slide-*`，滑入测出效果，通过增减帧的定位属性达到  
+> `toggle-*`，滑动一半再滑回来，两个相反的`toggle`配合就会像抽走一张，拿出下一张的样子  
+> `fade`，原位淡入淡出效果  
+> `shrink`，向中心缩小或由中心扩张  
+> `static`，帧直接出现在屏幕的位置上，比较适合与`fade`或`shrink`配合，作为入场方式  
 
 
 **inEasing及outEasing**：场景出场时的效果
