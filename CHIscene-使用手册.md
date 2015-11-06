@@ -13,7 +13,7 @@
 3. CHIscene可以配合[CHIanimate](https://github.com/CHIheart/CHIanimate/wiki/CHIanimate-0.%E6%A6%82%E8%A6%81%E6%89%8B%E5%86%8C)或[CHIstage](https://github.com/CHIheart/CHIanimate/wiki/CHIstage-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)一起使用，也可以单独使用（制作单独的播放效果）
 
 > CHIscene没有对固有的库进行任何的扩充，除了在`window`对象上加了CHIscene以方便使用  
-> 默认的，一个CHIscene对象的父级元素，被默认成CHIstage，如果使用[CHIstage](https://github.com/CHIheart/CHIanimate/wiki/CHIstage-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)配合CHIscene的话，请使用一个舞台容器，包裹各个场景  
+> 默认的，一个CHIscene对象的父级元素，被默认成CHIstage，如果使用CHIstage配合CHIscene的话，请使用一个舞台容器，包裹各个场景  
 
 ## 使用方法
 
