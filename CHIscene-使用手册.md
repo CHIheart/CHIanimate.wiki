@@ -28,7 +28,7 @@ var s=CHIscene(sJQcontainer, oOptions);
 2. `oOptions`：是一个`{attr:value}`对象，可以使用的属性有
 **inWay及outWay**：场景入场时的效果，可以使用如下关键字或省略  
 
-> `*`代表的是`left``right``top``bottom`中的任意一个
+> `*`代表的是`left``right``top``bottom`中的任意一个  
 > `fold-*`，单向收缩/展开效果，通过增减帧的尺寸达到  
 > `slide-*`，滑入测出效果，通过增减帧的定位属性达到  
 > `toggle-*`，滑动一半再滑回来，两个相反的`toggle`配合就会像抽走一张，拿出下一张的样子  
@@ -36,5 +36,47 @@ var s=CHIscene(sJQcontainer, oOptions);
 > `shrink`，向中心缩小或由中心扩张  
 > `static`，帧直接出现在屏幕的位置上，比较适合与`fade`或`shrink`配合，作为入场方式  
 
+**inEasing及outEasing**：场景出场时的效果，可以使用的关键字请参照jQuery.easing插件  
 
-**inEasing及outEasing**：场景出场时的效果
+### 场景对象的一般方法
+
+1. `.set()`：设置场景的参数，可以使用`{attr:value}`形式，也可以使用双参`(attr,value)`形式，可供设置的参数就是`inWay``inEasing``outWay``outEasing``duration``time(duration的别名)`，还可以使用`in`及`out`，值为`"way,easing"`的形式  
+2. `.runin()`及`.runout()`：场景入场或出场  
+3. `.show()`及`.hide()`：显示或隐藏场景  
+4. `.on()`及`.off()`：脱离或加入舞台（即使没有使用CHIstage，也可以将场景从其父元素中暂时移除）  
+
+## 场景对象的控制方法（极其重点）
+
+### 概念及流程
+
+**场景**，其实就是一个容器对象，它里边可以只是单纯的一些内容，也可以是一大串由CHIanimate链接成的动画对象，场景可以置于舞台（CHIstage生成的对象）中，也可以只是一个单独的场景  
+**舞台**，是场景的直接父容器，可以由CHIstage来定义，也可以只是一个单纯的容器，它包含了若干个场景，并可以控制场景的流程  
+
+场景的运作流程一般为：  
+
+1. 文档开始时，会执行`scene.init()`方法，对场景进行初始化  
+2. 舞台第一场景，会自动执行`scene.ready()`方法及`scene.start()`方法，使第一场景准备并启动（详细的内容请参照CHIstage使用手册）  
+3. 每切换一次场景，都可能会进行以下的过程：上一帧的停止`scene.stop()`，上一帧的复位`scene.reset()`，下一帧的准备`scene.ready()`，下一帧的开始`scene.start()`  
+4. **但必做的过程一定有：上一帧的出场`scene.runout()`及下一帧的入场`scene.runin()`**  
+
+### 各动作方法
+
+1. `.init()`：初始化动作，只会执行一次，各个帧中内容的初始过程，一般都是直接行为，不是动画过渡行为  
+2. `.ready()`：准备动作，是要入场的帧在入场之前的准备过程，一般都是直接行为，不是动画过渡行为  
+3. `.runin()`：入场动作，就是本帧作为下一帧的入场过程，使用此帧的`inWay`及`inEasing`参数控制  
+4. `.start()`：开始动作，入场之后的播放过程，可以是静态的，也可以使用CHIanimate放一串动画进去  
+5. `.stop()`：停止动作，一般情况下由播放下一帧或停止按钮来触发，一般都是直接行为，当然也可以是动画过渡行为
+6. `.reset()`：复位动作，**停止的帧**回复成准备动作完成时的过程，可以是直接行为或动画过渡  
+7. `.runout()`：出场动作，就是本帧作为上一帧的出场过程，使用此帧的`outWay`及`outEasing`参数控制  
+
+### 各动作的写法  
+
+大家查看源代码中，一定都发现，各个动作，除`.runin()`及`.runout()`之外，都只是一个空壳，像下边这样  
+
+```javascript
+oResult.init = function(fCallback) {
+    if ($.isFunction(fCallback)) fCallback();
+}
+```
+
+因为正常情况下（比如要结合CHIanimate及CHIstage时）各个动作是要在生成对象之后重新编写的，但这个格式一定要注意：就是那个回调函数参数`fCallback`，在自定义各动作的时候，一定要带上这个参数，而且你的动作代码块中，必须有一个**肯定会执行到的位置**放这个参数，这里需要简单介绍一下CHIstage控制各场景的流程：  
