@@ -49,3 +49,6 @@ var stage=CHIstage();
 
 至于各项配置到底是怎么个判断法，请参照下边的图表来理解，比较容易  
 
+![舞台初始化过程](https://github.com/CHIheart/CHIanimate/blob/master/%E5%88%9D%E5%A7%8B%E5%8C%96%E8%BF%87%E7%A8%8B.gif)
+
+![播放帧切换过程](https://github.com/CHIheart/CHIanimate/blob/master/%E6%92%AD%E6%94%BE%E6%8D%A2%E5%B8%A7%E8%BF%87%E7%A8%8B.gif)
