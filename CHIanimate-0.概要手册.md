@@ -50,10 +50,13 @@ var a=CHIanimate(actor, oAttrs_sAction, oOptions);
 
 ### 修改已有配置
 生成的CHIanimate对象，可以修改在构造时的配置，此处修改的是基础配置，在修改后的执行都生效，可以调用的方法如下：  
-* `.set(oNewOptions, bReset)`：修改某些参数，`oNewOptions`使用的就是{attr:value}的形式，`bReset`默认为`false`，如果为`true`的话会先清空原有配置，写入新配置
+> 这里有修改，原来是叫`.set`，由于有多种需求，就改成`.setOption`，后加了`.setAction`及`.setActor`  
+* `.setOption(oNewOptions, bReset)`：修改配置参数（构造声明中的第三参oOptions），`oNewOptions`使用的就是{attr:value}的形式，`bReset`默认为`false`，如果为`true`的话会先清空原有配置，写入新配置  
+* `.setAction(oNewActions, bReset)`：修改行为参数（构造声明中的第二参oAttrs_sAction），依然可以使用一个字符串（命令名）或{attr:value}的形式，如果原先的行为或现在的行为有一者为字符串的话，会完全替换掉原有行为，如果两者都为对象的话可以由`bReset`参数来选择是否完全覆盖或合并（说明同上）  
 * `.duration(n)`：设置本动作的消耗，此处只限制使用正整数值
 * `.delay(n)`：设置本动作的总延迟，此处只限制使用正整数值
 * `.change(param)`：改变本动作的执行对象，参数`param`的说明与构造函数中的`actor`一样
+* `.setActor(param)`：`change`方法的别名
 
 ### 复杂一些的配置方法
 在`oAttrs_sAction`中使用的键值对，或`oOptions`中的`delta`、`delay`，都可以使用函数，对集合中的每个单元返回不同的值，而不必只使用简单的值  
