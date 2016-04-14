@@ -48,7 +48,38 @@ a.when(3,2,function(piTimes){})  //在第3x+2（即2，5，8...）次执行完�
 ```javascript
 a.before(5,functionName,false);  //删除1-5次执行完成的时候要执行的这个事件
 ```
-其它几个用法相同，它只会删除对应的公式所代表的事件计数器，比如说用`.before()`添加的事件，如果只能用`.before()`或`.when()`删除，不能用其它几个函数删除  
+其它几个用法相同，它只会删除对应的公式所代表的事件计数器，比如说用`.before()`添加的事件，如果要完全删除只能用`.before()`或`.when()`删除，不能用其它几个函数删除  
+
+```javascript
+//伪代码
+var a=CHIanimate(...),
+    b=CHIanimate(...);
+a.lead(a);
+a.before(3,b);//在a执行完第1，2，3次时会执行b
+a.after(6,b);//在a执行完第6，7，8...次时会执行b
+a();
+```
+
+如果要删除所有的b则使用  
+```javascript
+a.remove(b);
+```
+如果要删除第2，5，8次（尽管5上没有b）则使用  
+```javascript
+a.when(3,2,b,false);
+```
+如果要删除第1，2，3次的b则使用  
+```javascript
+a.before(3,b,false);
+```
+如果要删除第6,7,8...次的b则使用  
+```javascript
+a.after(6,b,false);
+```
+如果只删除第10次的b则使用
+```javascript
+a.at(10,b,false);
+```
 
 ## 完全删除一个事件
 ```javascript
