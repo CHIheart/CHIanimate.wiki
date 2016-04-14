@@ -80,11 +80,16 @@ a.after(6,b,false);
 ```javascript
 a.at(10,b,false);
 ```
-如果要在循环第15次时停止a则使用  
+如果要在循环第15次时停止a的循环则使用  
+```javascript
+a.at(10,function(){
+    a.nolead(a);
+});
+```
 
 ## 完全删除一个事件
 ```javascript
-a.remove(function(){})
+a.remove(一个画变量)
 ```
 `.remove()`方法是遍历事件数组，并找到所有同名函数将其删除的方法，不管它是用什么公式注册的，都会直接删除  
 
