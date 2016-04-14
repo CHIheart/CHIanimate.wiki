@@ -80,6 +80,7 @@ a.after(6,b,false);
 ```javascript
 a.at(10,b,false);
 ```
+如果要在循环第15次时停止a则使用  
 
 ## 完全删除一个事件
 ```javascript
