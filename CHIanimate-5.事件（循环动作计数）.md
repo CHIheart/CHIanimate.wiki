@@ -30,13 +30,14 @@ a.lead(a)();
 
 
 ```javascript
-a.before(5,function(){});  //在1-5次执行完毕的时候，执行事件
-a.after(5,function(){});   //在5次及以后执行完成的时候，执行事件
-a.at(5,function(){});      //在第5次执行完成后，执行事件
-a.each(5,function(){});    //在每5次（5，10，15...）执行完成后，执行事件
-a.when(3x+2,function(){})  //在第2，5，8...次执行完成后，执行事件
+a.before(5,function(piTimes){});  //在1-5次执行完毕的时候，执行事件
+a.after(5,function(piTimes){});   //在5次及以后执行完成的时候，执行事件
+a.at(5,function(piTimes){});      //在第5次执行完成后，执行事件
+a.each(5,function(piTimes){});    //在每5次（5，10，15...）执行完成后，执行事件
+a.when(3x+2,function(piTimes){})  //在第2，5，8...次执行完成后，执行事件
 ```
 `.when()`方法是其它四个方法的基础，`.when()`可以做到其它四个方法可以做到的任何事情  
+`piTimes`参数就是这个动画一共执行过了几次，至少是1，因为事件总是在执行完第n次时才发生   
 
 ### 事件方法说明
 
