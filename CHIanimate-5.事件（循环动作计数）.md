@@ -82,8 +82,18 @@ a.at(10,b,false);
 ```
 如果要在循环第15次时停止a的循环则使用  
 ```javascript
-a.at(10,function(){
+a.at(15,function(){
     a.nolead(a);
+});
+```
+如果是双向循环  
+```javascript
+a.lead(b.lead(a))();
+```
+那么删除的时候就要双向解链  
+```javascript
+a.at(15,function(){
+    a.nolead(b.nolead(a));
 });
 ```
 
