@@ -68,14 +68,25 @@ a.duration(3000);
 b.delay(5000);
 //修改动作目标
 c.change("#def");
+c.setActor("#xyz");
 //修改其它配置
-c.set({
+c.setOption({
     delay:2000,
     done:function(){
         alert("OK  ^3^");
     },
     easing:'easeOutElastic'//这一项需要包含jquery.easing
 });
+//修改动作，可以使用字符串方法名，会替换掉原有动作
+c.setAction("fadeOut");
+//修改动作，可以使用对象，会并入到原有动作中
+c.setAction({
+    left:200
+});
+//第二参为true时会替换原有动作
+c.setAction({
+    left:200
+},true);
 ```
 
 ### 执行动作
