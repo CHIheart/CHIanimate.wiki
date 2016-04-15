@@ -153,7 +153,7 @@ var act=CHIanimate(
         marginTop:50
     },{
         done:function(count){
-        //这里的this指针指向组整体，参数count是本组的元素个数
+        //这里的this指针指向组整体，参数count是本动作执行完的次数，一般情况下是在循环动画中使用
             $(this).fadeOut();
         }
     }
