@@ -46,7 +46,7 @@ a.when(3,2,function(piTimes){})  //在第3x+2（即2，5，8...）次执行完�
 
 ## 对应删除事件
 ```javascript
-a.before(5,functionName,false);  //删除1-5次执行完成的时候要执行的这个事件
+a.before(5,functionName,true);  //删除1-5次执行完成的时候要执行的这个事件
 ```
 其它几个用法相同，它只会删除对应的公式所代表的事件计数器，比如说用`.before()`添加的事件，如果要完全删除只能用`.before()`或`.when()`删除，不能用其它几个函数删除  
 
@@ -66,19 +66,19 @@ a.remove(b);
 ```
 如果要删除第2，5，8次（尽管5上没有b）则使用  
 ```javascript
-a.when(3,2,b,false);
+a.when(3,2,b,true);
 ```
 如果要删除第1，2，3次的b则使用  
 ```javascript
-a.before(3,b,false);
+a.before(3,b,true);
 ```
 如果要删除第6,7,8...次的b则使用  
 ```javascript
-a.after(6,b,false);
+a.after(6,b,true);
 ```
 如果只删除第10次的b则使用
 ```javascript
-a.at(10,b,false);
+a.at(10,b,true);
 ```
 如果要在循环第15次时停止a的循环则使用  
 ```javascript
